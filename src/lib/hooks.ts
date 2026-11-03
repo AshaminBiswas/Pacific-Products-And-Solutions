@@ -15,7 +15,7 @@ import {
 // Ensures 0ms instant page loads and ZERO duplicate Supabase egress during a visitor session.
 const memCache = new Map<string, { data: unknown; timestamp: number }>();
 const inFlight = new Map<string, Promise<any>>();
-const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes fresh cache TTL for production CMS assets
+const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes fresh cache TTL to protect Supabase Egress
 const SESSION_CACHE_PREFIX = "prc_cache_v6_";
 
 // Proactively purge outdated session caches from earlier deployments
