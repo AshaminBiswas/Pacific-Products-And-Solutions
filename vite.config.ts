@@ -29,26 +29,8 @@ export default defineConfig(({ mode }) => {
       __BUILD_DATE__: JSON.stringify(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })),
     },
 
-    // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
-    assetsInclude: ['**/*.svg', '**/*.csv'],
-
-    server: {
-      proxy: {
-        // Dev proxy: injects the NVIDIA API key server-side so the browser
-        // never holds the key. In production the Vercel function does the same.
-        '/api/nvidia': {
-          target: 'https://integrate.api.nvidia.com',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api\/nvidia/, ''),
-          headers: env.NVIDIA_API_KEY
-            ? { Authorization: `Bearer ${env.NVIDIA_API_KEY}` }
-            : {},
-        },
-      },
-    },
-
     build: {
-      chunkSizeWarningLimit: 1000,
+      chunkSizeWarningLimit: 600,
       rollupOptions: {
         output: {
           manualChunks(id) {
@@ -56,6 +38,7 @@ export default defineConfig(({ mode }) => {
               if (id.includes('lucide-react')) return 'lucide';
               if (id.includes('motion')) return 'motion';
               if (id.includes('@supabase')) return 'supabase';
+              if (id.includes('react-router')) return 'router';
               return 'vendor';
             }
           },

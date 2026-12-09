@@ -8,8 +8,6 @@ import { useProducts } from "../../lib/hooks";
 import type { Product } from "../../lib/database.types";
 import { toCategorySlug } from "../../lib/categoryUtils";
 
-const logo = "/logo.webp";
-
 interface DropdownModelItem {
   name: string;
   subtitle?: string;

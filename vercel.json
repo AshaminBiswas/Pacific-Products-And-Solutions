@@ -202,10 +202,6 @@
   ],
   "rewrites": [
     {
-      "source": "/api/nvidia/:path*",
-      "destination": "/api/nvidia"
-    },
-    {
       "source": "/api/gone",
       "destination": "/api/gone"
     },

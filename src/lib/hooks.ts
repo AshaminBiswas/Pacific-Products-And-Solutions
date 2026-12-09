@@ -289,37 +289,21 @@ export function useProducts(featuredOnly = false): UseDataResult<Product> {
       fetchData(true);
     };
 
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key && e.key.includes("product")) {
+        handleUpdate();
+      }
+    };
+
     if (typeof window !== "undefined") {
       window.addEventListener("pacific:products-updated", handleUpdate);
-      window.addEventListener("storage", (e) => {
-        if (e.key && e.key.includes("product")) {
-          handleUpdate();
-        }
-      });
+      window.addEventListener("storage", handleStorage);
     }
-
-    // 2. Supabase Realtime Channel: Instantly refresh when any product is added/updated in the Admin console
-    let channel: any = null;
-    try {
-      channel = supabase
-        .channel("public:products-realtime")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "products" },
-          () => {
-            invalidateCache("products");
-            fetchData(true);
-          }
-        )
-        .subscribe();
-    } catch {}
 
     return () => {
       if (typeof window !== "undefined") {
         window.removeEventListener("pacific:products-updated", handleUpdate);
-      }
-      if (channel) {
-        supabase.removeChannel(channel);
+        window.removeEventListener("storage", handleStorage);
       }
     };
   }, [fetchData]);

@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, Link, Outlet, useLocation } from "react-router";
 import { supabase, isSupabaseConfigured } from "../../../lib/supabase";
-// @ts-ignore
-import logo from "../../../image/logo/logo.webp";
+
+const logo = "/logo-128.webp";
 import {
   LayoutDashboard,
   Package,
