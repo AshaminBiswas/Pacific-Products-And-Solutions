@@ -392,7 +392,9 @@ export function PublicVerifyPage() {
                               )}
                             </td>
                             <td className="py-3 px-4 text-xs text-neutral-700">
-                              <div className="font-medium">{item.boardType || 'Compact Laminate'} {item.boardThickness ? `(${item.boardThickness})` : ''}</div>
+                              {(item.boardType || item.boardThickness) && (
+                                <div className="font-medium">{[item.boardType, item.boardThickness ? `(${item.boardThickness})` : ''].filter(Boolean).join(' ')}</div>
+                              )}
                               {item.cubicleSize && <div className="text-[11px] text-neutral-500">{item.cubicleSize}</div>}
                             </td>
                             <td className="py-3 px-4 text-right font-bold text-neutral-900 whitespace-nowrap">
